@@ -1,0 +1,143 @@
+<Window x:Class="LabAccounting.Views.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Администратор — Учёт лабораторных работ и оценок"
+        Height="700" Width="1100" WindowStartupLocation="CenterScreen">
+    <TabControl Margin="8">
+
+        <TabItem Header="Группы">
+            <DockPanel Margin="10">
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button Content="Добавить" Click="AddGroup_Click" Style="{StaticResource ActionBtn}"/>
+                    <Button Content="Сохранить" Click="SaveGroups_Click" Style="{StaticResource ActionBtn}"/>
+                    <Button Content="Удалить выбранную" Click="DeleteGroup_Click" Style="{StaticResource ActionBtn}"/>
+                </StackPanel>
+                <DataGrid x:Name="GroupsGrid" AutoGenerateColumns="False" CanUserAddRows="False"
+                          HeadersVisibility="Column" Margin="0,4,0,0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Название группы" Width="300"
+                            Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </TabItem>
+
+        <TabItem Header="Лабораторные работы">
+            <DockPanel Margin="10">
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button Content="Добавить" Click="AddWork_Click" Style="{StaticResource ActionBtn}"/>
+                    <Button Content="Сохранить" Click="SaveWorks_Click" Style="{StaticResource ActionBtn}"/>
+                    <Button Content="Удалить выбранную" Click="DeleteWork_Click" Style="{StaticResource ActionBtn}"/>
+                </StackPanel>
+                <DataGrid x:Name="WorksGrid" AutoGenerateColumns="False" CanUserAddRows="False"
+                          HeadersVisibility="Column" Margin="0,4,0,0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Название" Width="220"
+                            Binding="{Binding Title, UpdateSourceTrigger=PropertyChanged}"/>
+                        <DataGridTextColumn Header="Описание" Width="*"
+                            Binding="{Binding Description, UpdateSourceTrigger=PropertyChanged}"/>
+                        <DataGridTemplateColumn Header="Дедлайн" Width="130">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding DueDate, StringFormat=d}"
+                                               VerticalAlignment="Center" Margin="4,0"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <DatePicker SelectedDate="{Binding DueDate, UpdateSourceTrigger=PropertyChanged}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridComboBoxColumn x:Name="WorkGroupColumn" Header="Группа" Width="150"
+                            DisplayMemberPath="Name" SelectedValuePath="Id"
+                            SelectedValueBinding="{Binding GroupId, UpdateSourceTrigger=PropertyChanged}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </TabItem>
+
+        <TabItem Header="Пользователи">
+            <DockPanel Margin="10">
+                <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                        <TextBlock Text="Пароль для новых пользователей: " VerticalAlignment="Center"/>
+                        <TextBox x:Name="NewPasswordBox" Width="160" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Добавить" Click="AddUser_Click" Style="{StaticResource ActionBtn}"/>
+                        <Button Content="Сохранить" Click="SaveUsers_Click" Style="{StaticResource ActionBtn}"/>
+                        <Button Content="Сбросить пароль" Click="ResetPassword_Click" Style="{StaticResource ActionBtn}"/>
+                        <Button Content="Удалить" Click="DeleteUser_Click" Style="{StaticResource ActionBtn}"/>
+                    </StackPanel>
+                </StackPanel>
+                <DataGrid x:Name="UsersGrid" AutoGenerateColumns="False" CanUserAddRows="False"
+                          HeadersVisibility="Column" Margin="0,4,0,0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Логин" Width="140"
+                            Binding="{Binding Login, UpdateSourceTrigger=PropertyChanged}"/>
+                        <DataGridTextColumn Header="ФИО" Width="220"
+                            Binding="{Binding FullName, UpdateSourceTrigger=PropertyChanged}"/>
+                        <DataGridComboBoxColumn x:Name="RoleColumn" Header="Роль" Width="140"
+                            DisplayMemberPath="Name" SelectedValuePath="Id"
+                            SelectedValueBinding="{Binding Role, UpdateSourceTrigger=PropertyChanged}"/>
+                        <DataGridComboBoxColumn x:Name="UserStudentColumn" Header="Студент" Width="240"
+                            DisplayMemberPath="Name" SelectedValuePath="Id"
+                            SelectedValueBinding="{Binding StudentId, UpdateSourceTrigger=PropertyChanged}"/>
+                        <DataGridCheckBoxColumn Header="Активен" Width="70"
+                            Binding="{Binding IsActive, UpdateSourceTrigger=PropertyChanged}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </TabItem>
+
+        <TabItem Header="Преподаватели — группы">
+            <DockPanel Margin="10">
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button Content="Добавить" Click="AddTeacherGroup_Click" Style="{StaticResource ActionBtn}"/>
+                    <Button Content="Сохранить" Click="SaveTeacherGroups_Click" Style="{StaticResource ActionBtn}"/>
+                    <Button Content="Удалить" Click="DeleteTeacherGroup_Click" Style="{StaticResource ActionBtn}"/>
+                </StackPanel>
+                <DataGrid x:Name="TeacherGroupsGrid" AutoGenerateColumns="False" CanUserAddRows="False"
+                          HeadersVisibility="Column" Margin="0,4,0,0">
+                    <DataGrid.Columns>
+                        <DataGridComboBoxColumn x:Name="TeacherUserColumn" Header="Преподаватель" Width="280"
+                            DisplayMemberPath="Name" SelectedValuePath="Id"
+                            SelectedValueBinding="{Binding TeacherUserId, UpdateSourceTrigger=PropertyChanged}"/>
+                        <DataGridComboBoxColumn x:Name="TgGroupColumn" Header="Группа" Width="200"
+                            DisplayMemberPath="Name" SelectedValuePath="Id"
+                            SelectedValueBinding="{Binding GroupId, UpdateSourceTrigger=PropertyChanged}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </TabItem>
+
+        <TabItem Header="Импорт CSV">
+            <StackPanel Margin="10">
+                <TextBlock Text="Формат строки: Номер зачётки ; ФИО ; Группа"
+                           FontWeight="SemiBold" Margin="0,0,0,4"/>
+                <TextBlock Text="Разделитель — «;» или «,». Строка-шапка распознаётся автоматически. Группа создаётся, если её нет. Файл в UTF-8 или Windows-1251."
+                           TextWrapping="Wrap" Foreground="Gray" Margin="0,0,0,10"/>
+                <StackPanel Orientation="Horizontal">
+                    <TextBox x:Name="CsvPathBox" Width="480" IsReadOnly="True" VerticalAlignment="Center"/>
+                    <Button Content="Обзор..." Click="BrowseCsv_Click" Style="{StaticResource ActionBtn}"/>
+                    <Button Content="Импортировать" Click="ImportCsv_Click" Style="{StaticResource ActionBtn}"/>
+                </StackPanel>
+                <TextBox x:Name="ImportResultBox" IsReadOnly="True" TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto" Height="380" Margin="0,12,0,0"/>
+            </StackPanel>
+        </TabItem>
+
+        <TabItem Header="Отчёты">
+            <DockPanel Margin="10">
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
+                    <ComboBox x:Name="ReportBox" Width="280" VerticalAlignment="Center"/>
+                    <Button Content="Показать" Click="ShowReport_Click" Style="{StaticResource ActionBtn}"/>
+                </StackPanel>
+                <DataGrid x:Name="ReportGrid" AutoGenerateColumns="True" IsReadOnly="True"
+                          CanUserAddRows="False" HeadersVisibility="Column" Margin="0,4,0,0"/>
+            </DockPanel>
+        </TabItem>
+
+    </TabControl>
+</Window>
